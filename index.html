@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom in Loops</title>
+<meta name="claude:search" content="An event page for a beginner crochet workshop where guests make a lotus coaster. Visitors read the agenda, kit, host and venue details, pay by UPI QR, fill in their details and get a booking receipt they can send on WhatsApp. Soft pastel design with photos of crochet flowers and a gallery, like a craft-class event listing or ticket page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion, tender and friendly: a first craft class
+   IDEA a handmade pattern card and swing tag from a yarn shop
+   PICTURE photo poster of the lotus coaster with a polaroid inset
+   COLOUR blush ground, lilac support, mint, berry accent; plum at night
+   TYPE Fredoka (rounded, yarn-like) + Nunito
+   LAYOUT laptop: poster left, title and ticket card right; phone: title, poster, ticket */
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf3f5,#231a26);--band:light-dark(#f7dbe2,#33243a);--lil:light-dark(#e6dcf5,#2f2840);--mint:light-dark(#d7efe3,#1f3530);
+--card:light-dark(#ffffff,#2c2131);--ink:light-dark(#3a2433,#f6e9f0);--soft:light-dark(#6e5566,#cdb7c6);--line:light-dark(#ecd3db,#4a3650);
+--berry:light-dark(#a2365c,#f08bb0);--onberry:light-dark(#fff,#2a1422);--ok:light-dark(#2f7a5a,#8fd9b5);--err:light-dark(#b3261e,#ffb4ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}h3{font-size:20px}
+p{margin:0 0 12px}a{color:var(--berry)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font:600 20px Fredoka,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.links{display:flex;gap:4px 16px;flex-wrap:wrap}.links a{color:var(--soft);text-decoration:none;font-weight:600;padding:6px 0}.links a:hover{color:var(--berry)}
+.hero{background:var(--band)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.poster{position:relative;border-radius:28px;aspect-ratio:4/5;background:var(--lil);padding:clamp(14px,2.4vw,22px)}
+.poster .main{width:100%;height:100%;object-fit:cover;object-position:50% 62%;border-radius:20px;display:block}
+.poster .inset{position:absolute;left:-10px;bottom:-14px;width:40%;margin:0;background:#fff;padding:8px 8px 30px;border-radius:6px;transform:rotate(-5deg);box-shadow:0 10px 24px rgba(80,40,70,.22)}
+.poster .inset img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 70%;display:block;border-radius:3px}
+.poster .inset figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 14px Fredoka,sans-serif;color:#6b3a55}
+.poster .label{position:absolute;right:clamp(24px,4vw,36px);top:clamp(24px,4vw,36px);background:var(--card);color:var(--ink);font:600 15px Fredoka,sans-serif;padding:8px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(80,40,70,.15)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{flex:none;width:min(300px,78vw);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block;background:var(--lil)}
+.gal figcaption{font-weight:700;margin-top:8px;font-size:15px}
+.ghead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}.ghead h2{margin:0}
+.arr{display:flex;gap:8px}.arr button{width:48px;height:48px;border-radius:50%;border:2px solid var(--berry);background:var(--card);color:var(--berry);font:600 22px Fredoka,sans-serif;cursor:pointer}
+.tag{display:inline-block;background:var(--mint);color:var(--ink);font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.sub{font-size:18px;color:var(--soft);margin:14px 0 22px;max-width:34em}
+.facts{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+.facts li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:var(--berry);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.facts b{display:block}.facts span{color:var(--soft);font-size:15px}
+.ticket{background:var(--card);border-radius:20px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:1.5px dashed var(--line)}
+.price{font:600 34px Fredoka,sans-serif;white-space:nowrap}.price small{font:600 15px Nunito,sans-serif;color:var(--soft);display:block}
+.seats{color:var(--berry);font-weight:700;font-size:15px;white-space:nowrap}
+.btn{appearance:none;border:0;background:var(--berry);color:var(--onberry);font:700 16px Nunito,sans-serif;padding:13px 22px;min-height:48px;border-radius:99px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--berry) 55%,transparent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--berry);border:2px solid var(--berry)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.agenda{list-style:none;padding:0;margin:0}
+.agenda li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px dashed var(--line)}
+.agenda time{font:600 18px Fredoka,sans-serif;color:var(--berry);white-space:nowrap;min-width:5.6em}
+.panel{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.kit{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.kit li{display:flex;gap:10px;align-items:flex-start}.kit li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;border-radius:50%;background:var(--mint);border:2px solid var(--ok)}
+.lil{background:var(--lil)}.mintb{background:var(--mint)}
+.host{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center}
+.av{width:120px;height:120px;border-radius:50%;background:var(--band);display:grid;place-items:center;font:600 42px Fredoka,sans-serif;color:var(--berry);border:4px dashed var(--card)}
+.contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;font-weight:600}
+.note{font-size:13px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--berry);color:var(--onberry);font:600 16px Fredoka,sans-serif;margin-right:8px;vertical-align:-3px}
+.qr{width:min(220px,100%);aspect-ratio:1;background:#fff;border-radius:16px;padding:10px;margin:14px auto;display:grid;place-items:center}
+.qr svg{width:100%;height:100%}
+.upi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+.upi code{background:var(--bg);padding:6px 10px;border-radius:10px;overflow-wrap:anywhere}
+.amt{text-align:center;font:600 28px Fredoka,sans-serif}.amt small{display:block;font:600 14px Nunito,sans-serif;color:var(--soft)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.err{color:var(--err);font-size:14px;margin-top:4px;min-height:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-width:64px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--berry);color:var(--onberry);border-color:var(--berry)}
+.receipt{background:var(--card);border-radius:20px;border:2px dashed var(--berry);padding:22px;margin-top:20px}
+.receipt table{width:100%;border-collapse:collapse;font-size:15px}.receipt td{padding:7px 0;border-bottom:1px dotted var(--line);vertical-align:top}.receipt td:first-child{color:var(--soft);width:42%;padding-right:10px}
+.status{display:inline-block;background:var(--mint);color:var(--ok);font-weight:700;padding:4px 12px;border-radius:99px;font-size:14px;margin:6px 0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+details{border-top:1px dashed var(--line);padding:4px 0}details:last-child{border-bottom:1px dashed var(--line)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--berry);font:600 22px Fredoka,sans-serif;line-height:1}
+details[open] summary::after{content:"–"}details p,details ul{color:var(--soft);margin:0 0 14px}
+.rules ul{padding-left:20px;margin:0}.rules li{margin-bottom:8px}
+footer{background:var(--ink);color:var(--bg)}footer a{color:var(--bg)}footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px max(5vw,16px);display:flex;align-items:center;gap:12px;justify-content:space-between}
+.bar .p{font:600 22px Fredoka,sans-serif;white-space:nowrap}.bar .p small{font:600 13px Nunito,sans-serif;color:var(--soft);display:block}
+.bar .m{color:var(--soft);font-size:14px;margin-right:auto}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.poster{max-width:440px;width:100%;margin:0 auto}.hgrid .t1{order:-1}}
+@media(max-width:600px){.links{display:none}.host{grid-template-columns:minmax(0,1fr)}.av{width:96px;height:96px;font-size:34px}.row2{grid-template-columns:minmax(0,1fr)}.bar .m{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="#e98aa8"><circle cx="13" cy="6" r="5"/><circle cx="20" cy="13" r="5"/><circle cx="13" cy="20" r="5"/><circle cx="6" cy="13" r="5"/></g><circle cx="13" cy="13" r="4" fill="#f5c96b"/></svg>Loops &amp; Petals</a>
+  <div class="links"><a href="#about">About</a><a href="#host">Host</a><a href="#gallery">Gallery</a><a href="#venue">Venue</a><a href="#book">Book</a><a href="#faq">FAQ</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in hgrid">
+  <div class="poster">
+    <img class="main" src="images/p2.jpg" alt="Crochet lily-pad coaster in green with a pink lotus flower, a lotus bud and a green bud, held in a hand">
+    <span class="label">What you'll make</span>
+    <figure class="inset"><img src="images/p1.jpg" alt="Side view of the lotus coaster showing the buds standing on stems"><figcaption>Lotus coaster</figcaption></figure>
+  </div>
+  <div class="t1">
+    <span class="tag">Absolute beginners welcome</span>
+    <h1>Bloom in Loops: Crochet Lotus Coaster Workshop</h1>
+    <p class="sub">Learn your very first stitches and go home with a lotus coaster you made with your own hands.</p>
+    <ul class="facts">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><div><b>Sunday, 10 January 2027</b><span>11:00 AM to 1:00 PM · 2 hours</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Terra Cafe &amp; Bistro</b><span>Jubilee Hills, Hyderabad · <a href="https://www.google.com/maps/search/?api=1&amp;query=Terra+Cafe+%26+Bistro+Jubilee+Hills+Hyderabad" target="_blank" rel="noopener">Open in Maps</a></span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><b>Hosted by Snigdha Reddy P</b><span>Amigurumi maker · 5 years of crochet</span></div></li>
+    </ul>
+    <div class="ticket">
+      <div class="price">₹699<small>Early bird · kit included</small></div>
+      <span class="seats">Only 15 seats left</span>
+      <a class="btn" href="#book">Book your seat</a>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="about"><div class="in two">
+  <div>
+    <h2>What we'll make together</h2>
+    <p>Never held a crochet hook? Perfect. In two relaxed hours you'll learn how to hold the hook and yarn, make a slip knot, chain, and work single and double crochet. Then we'll put it all together, round by round, into a lily-pad coaster with a lotus flower on top, one you can use at home or give away.</p>
+    <p>Small group, lots of one-on-one help, and plenty of time to ask questions. Left-handed? You'll be shown how to work the stitches your way.</p>
+    <h3 style="margin:26px 0 6px">The plan for the day</h3>
+    <ol class="agenda">
+      <li><time>11:00 AM</time><div><b>Welcome and settle in</b><br><span class="note">Meet everyone, pick your yarn colours.</span></div></li>
+      <li><time>11:15 AM</time><div><b>Hooks, yarn and first stitches</b><br><span class="note">Slip knot, chain, single and double crochet.</span></div></li>
+      <li><time>11:40 AM</time><div><b>Hands-on: your lotus coaster</b><br><span class="note">Magic ring, the green lily-pad base, then the lotus petals, step by step.</span></div></li>
+      <li><time>12:40 PM</time><div><b>Finishing touches</b><br><span class="note">Weaving in ends and shaping your coaster.</span></div></li>
+      <li><time>12:50 PM</time><div><b>Show and tell, photos, goodbye</b><br><span class="note">Take home your coaster and a pattern to keep practising.</span></div></li>
+    </ol>
+  </div>
+  <aside class="panel mintb" style="align-self:start">
+    <h3 style="margin-bottom:14px">Your kit is included</h3>
+    <ul class="kit">
+      <li>A crochet hook to keep</li>
+      <li>Soft cotton yarn in leaf green and lotus pink</li>
+      <li>A printed lotus coaster pattern</li>
+      <li>Your finished coaster to take home</li>
+    </ul>
+    <h3 style="margin:22px 0 10px">What to bring</h3>
+    <p style="margin:0">Just yourself, your curiosity, and reading glasses if you use them. Everything else is ready on your table.</p>
+  </aside>
+</div></section>
+
+<section class="band lil" id="host"><div class="in">
+  <h2>Meet your host</h2>
+  <div class="host panel">
+    <div class="av" aria-hidden="true">SR</div>
+    <div>
+      <h3>Snigdha Reddy P</h3>
+      <p style="margin-top:8px">Snigdha has been crocheting for 5 years and specialises in amigurumi, the art of crocheting small stuffed toys and characters. She loves helping complete beginners get past the “tangled yarn” stage and into making something they're proud of.</p>
+      <div class="contact">
+        <a href="https://instagram.com/snigdhareddyp_" target="_blank" rel="noopener">Instagram @snigdhareddyp_</a>
+        <span>WhatsApp <span id="hostPhone"></span></span>
+        <span id="hostMail"></span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="gallery"><div class="in">
+  <div class="ghead"><h2>From Snigdha's hook</h2><div class="arr"><button type="button" id="gPrev" aria-label="Previous photo">&#8249;</button><button type="button" id="gNext" aria-label="Next photo">&#8250;</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Gallery of crochet work">
+      <figure><img src="images/p3.jpg" alt="Blue chrysanthemum, handmade in crochet" loading="lazy"><figcaption>Blue chrysanthemum</figcaption></figure>
+      <figure><img src="images/p4.jpg" alt="Marigold-style bloom, handmade in crochet" loading="lazy"><figcaption>Marigold-style bloom</figcaption></figure>
+      <figure><img src="images/p5.jpg" alt="Lilac and white rose, handmade in crochet" loading="lazy"><figcaption>Lilac and white rose</figcaption></figure>
+      <figure><img src="images/p6.jpg" alt="Two-tone chrysanthemum, handmade in crochet" loading="lazy"><figcaption>Two-tone chrysanthemum</figcaption></figure>
+      <figure><img src="images/p7.jpg" alt="Mixed bouquet, handmade in crochet" loading="lazy"><figcaption>Mixed bouquet</figcaption></figure>
+      <figure><img src="images/p8.jpg" alt="Amigurumi doll, handmade in crochet" loading="lazy"><figcaption>Amigurumi doll</figcaption></figure>
+      <figure><img src="images/p9.jpg" alt="Amigurumi doll pair, handmade in crochet" loading="lazy"><figcaption>Amigurumi doll pair</figcaption></figure>
+  </div>
+</div></section>
+<section class="band" id="venue"><div class="in two">
+  <div>
+    <h2>Venue</h2>
+    <h3>Terra Cafe &amp; Bistro</h3>
+    <p style="margin-top:8px">Jubilee Hills, Hyderabad, Telangana</p>
+    <p>A calm, cosy cafe space for the afternoon. Food and drinks from the cafe are not part of the ticket and can be ordered separately.</p>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Terra+Cafe+%26+Bistro+Jubilee+Hills+Hyderabad" target="_blank" rel="noopener">Get directions</a>
+  </div>
+  <div class="panel">
+    <h3 style="margin-bottom:12px">At a glance</h3>
+    <ol class="agenda">
+      <li><time>Date</time><div>Sunday, 10 January 2027</div></li>
+      <li><time>Time</time><div>11:00 AM to 1:00 PM</div></li>
+      <li><time>Fee</time><div>₹699 per person, early bird, kit included</div></li>
+      <li><time>Level</time><div>Absolute beginners</div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band mintb" id="book"><div class="in">
+  <h2>Book your seat</h2>
+  <div class="steps">
+    <div class="panel">
+      <h3><span class="num">1</span>Pay with any UPI app</h3>
+      <label>How many seats?</label>
+      <div class="seg" id="seatSeg"><button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button></div>
+      <div class="amt" style="margin-top:16px"><span id="amt">₹699</span><small>Scan with GPay, PhonePe, Paytm or any UPI app</small></div>
+      <div class="qr" id="qr" aria-label="UPI payment QR code"></div>
+      <div class="upi">UPI ID <code id="upiId"></code><button class="btn ghost" type="button" id="copyUpi" style="padding:8px 16px;min-height:44px">Copy</button></div>
+      <p style="text-align:center;margin:0"><a class="btn" id="payLink" href="#">Pay in UPI app</a></p>
+      <p class="note" style="text-align:center;margin-top:10px">On a phone, the button opens your UPI app with the amount filled in.</p>
+    </div>
+    <div class="panel">
+      <h3><span class="num">2</span>Tell us who's coming</h3>
+      <form id="form" novalidate>
+        <label for="fName">Full name</label><input id="fName" autocomplete="name" placeholder="As you'd like it on your receipt"><div class="err" id="eName"></div>
+        <div class="row2">
+          <div><label for="fPhone">WhatsApp number</label><input id="fPhone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile"><div class="err" id="ePhone"></div></div>
+          <div><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@email.com"><div class="err" id="eEmail"></div></div>
+        </div>
+        <label for="fUtr">UPI transaction ID (UTR)</label><input id="fUtr" inputmode="numeric" placeholder="12-digit number from your UPI app"><div class="err" id="eUtr"></div>
+        <p class="note" style="margin-top:8px">Find it in your UPI app under the payment's details, often called UTR or UPI Ref No.</p>
+        <button class="btn" type="submit" style="width:100%;margin-top:8px"><span class="num" style="background:var(--onberry);color:var(--berry);margin:0">3</span>Get my receipt</button>
+      </form>
+      <div id="receipt"></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">Your seat is confirmed once Snigdha checks the payment and replies on WhatsApp, usually within a few hours.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="in two">
+  <div>
+    <h2>Questions</h2>
+    <details><summary>I've never crocheted. Is this really for me?</summary><p>Yes. This workshop starts from holding the hook. No experience needed at all.</p></details>
+    <details><summary>Will I finish my coaster in two hours?</summary><p>Most people do. If you need a little more time, you'll leave with the pattern and know exactly what to do next.</p></details>
+    <details><summary>I'm left-handed. Can I join?</summary><p>Of course. You'll be shown how to mirror each stitch.</p></details>
+    <details><summary>What happens after I pay?</summary><p>Fill in the form with your UPI transaction ID, get your receipt, and send it on WhatsApp. Snigdha will reply to confirm your seat.</p></details>
+    <details><summary>Can I book for a friend?</summary><p>Yes. Choose 2 or 3 seats before paying and you'll get one receipt for all of them.</p></details>
+  </div>
+  <div class="rules">
+    <h2>Good to know</h2>
+    <details open><summary>House rules</summary><ul>
+      <li>Be kind and respectful to everyone in the room and to the venue.</li>
+      <li>Please come sober. Entry may be refused for intoxication or disruptive behaviour.</li>
+      <li>Entry is at the discretion of the host and the venue.</li>
+      <li>Good vibes only. We're all learning together.</li>
+    </ul></details>
+    <details><summary>Refunds and cancellation</summary><ul>
+      <li>If the workshop is cancelled by the host, your ticket amount is refunded in full.</li>
+      <li>If you register and don't turn up, the fee is not refunded or carried forward.</li>
+      <li>No refund if entry is refused or you're asked to leave for breaking the house rules.</li>
+    </ul></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><b style="font:600 20px Fredoka,sans-serif">Loops &amp; Petals</b><p style="margin:6px 0 0;opacity:.8">Crochet workshops by Snigdha Reddy P, Hyderabad</p></div>
+  <div><a href="https://instagram.com/snigdhareddyp_" target="_blank" rel="noopener">Instagram</a><p style="margin:6px 0 0;opacity:.8"><span id="footPhone"></span> · <span id="footMail"></span></p></div>
+  <p class="note" style="color:inherit;opacity:.7;width:100%;margin:0">Phone number, email and UPI ID shown here are sample details.</p>
+</div></footer>
+
+<div class="bar"><div class="p">₹699<small>Early bird · 15 seats left</small></div><span class="m">Sun, 10 Jan · 11 AM to 1 PM · Terra Cafe &amp; Bistro</span><a class="btn" href="#book">Book now</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const CFG={
+  upi:"snigdhareddy.sample@okaxis", payee:"Snigdha Reddy P", price:699,
+  phone:"919876543210", phoneShow:"+91 98765 43210", email:"snigdha@example.com",
+  event:"Bloom in Loops: Crochet Lotus Coaster Workshop", date:"Sunday, 10 January 2027",
+  time:"11:00 AM to 1:00 PM", venue:"Terra Cafe & Bistro, Jubilee Hills, Hyderabad"
+};
+const $=id=>document.getElementById(id);
+let seats=1;
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+for(const id of ["hostPhone","footPhone"])$(id).textContent=CFG.phoneShow;
+for(const id of ["hostMail","footMail"])$(id).textContent=CFG.email;
+$("upiId").textContent=CFG.upi;
+
+
+function upiUrl(){
+  const p=new URLSearchParams({pa:CFG.upi,pn:CFG.payee,am:(CFG.price*seats).toFixed(2),cu:"INR",tn:"Crochet workshop 10 Jan x"+seats});
+  return "upi://pay?"+p.toString().replace(/\+/g,"%20");
+}
+function renderPay(){
+  $("amt").textContent=inr(CFG.price*seats);
+  $("payLink").href=upiUrl();
+  const box=$("qr");
+  try{const q=qrcode(0,"M");q.addData(upiUrl());q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});}
+  catch(e){box.textContent="Use the UPI ID below to pay.";}
+}
+$("seatSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  seats=+b.dataset.n;
+  for(const x of $("seatSeg").children)x.setAttribute("aria-pressed",x===b);
+  renderPay();
+});
+$("copyUpi").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(CFG.upi);e.target.textContent="Copied";}catch(_){e.target.textContent="Select it above";}
+  setTimeout(()=>e.target.textContent="Copy",1800);
+});
+
+function msgText(b){
+  return `Hi Snigdha! I've paid for the crochet workshop.
+
+Booking ID: ${b.id}
+Name: ${b.name}
+WhatsApp: ${b.phone}
+Email: ${b.email}
+Seats: ${b.seats}
+Amount paid: ${inr(b.amount)}
+UPI transaction ID: ${b.utr}
+
+Event: ${CFG.event}
+Date: ${CFG.date}
+Time: ${CFG.time}
+Venue: ${CFG.venue}
+
+Please confirm my seat. Thank you!`;
+}
+function showReceipt(b){
+  const rows=[["Booking ID",b.id],["Name",b.name],["WhatsApp",b.phone],["Email",b.email],["Seats",b.seats],["Amount paid",inr(b.amount)],["UPI transaction ID",b.utr],["Event",CFG.event],["Date",CFG.date],["Time",CFG.time],["Venue",CFG.venue],["Submitted",b.at]];
+  $("receipt").innerHTML=`<div class="receipt" role="status">
+    <h3>Booking receipt</h3><span class="status">Payment submitted, awaiting confirmation</span>
+    <table>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
+    <div class="acts">
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CFG.phone}?text=${encodeURIComponent(msgText(b))}">Send receipt on WhatsApp</a>
+      <button class="btn ghost" type="button" id="copyR">Copy receipt</button>
+      <button class="btn ghost" type="button" id="newB">New booking</button>
+    </div>
+    <p class="note" style="margin-top:12px">Sending it on WhatsApp lets Snigdha match your payment and confirm your seat.</p></div>`;
+  $("copyR").addEventListener("click",async e=>{
+    try{await navigator.clipboard.writeText(msgText(b));e.target.textContent="Copied";}catch(_){e.target.textContent="Couldn't copy";}
+  });
+  $("newB").addEventListener("click",()=>{$("receipt").innerHTML="";$("form").hidden=false;try{localStorage.removeItem("bil-booking")}catch(_){}$("fName").focus();});
+  $("form").hidden=true;
+}
+
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(), phone=$("fPhone").value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,""), email=$("fEmail").value.trim(), utr=$("fUtr").value.replace(/\s/g,"");
+  const errs={eName:name.length<2?"Please enter your name.":"",ePhone:/^[6-9]\d{9}$/.test(phone)?"":"Enter a 10-digit mobile number.",eEmail:/^\S+@\S+\.\S+$/.test(email)?"":"Enter a valid email.",eUtr:/^\d{12}$/.test(utr)?"":"The UPI transaction ID is 12 digits."};
+  let first=null;
+  for(const k in errs){$(k).textContent=errs[k];if(errs[k]&&!first)first=k;}
+  if(first){$({eName:"fName",ePhone:"fPhone",eEmail:"fEmail",eUtr:"fUtr"}[first]).focus();return;}
+  const now=new Date();
+  const b={id:"BIL-"+now.getTime().toString(36).slice(-5).toUpperCase(),name,phone:"+91 "+phone,email,seats,amount:CFG.price*seats,utr,
+    at:now.toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})};
+  try{localStorage.setItem("bil-booking",JSON.stringify(b))}catch(_){}
+  showReceipt(b);
+  $("receipt").scrollIntoView({block:"start"});
+});
+
+const gal=$("gal");
+const step=d=>{const f=gal.querySelector("figure");gal.scrollBy({left:d*((f?f.offsetWidth:300)+16),behavior:"smooth"});};
+$("gPrev").addEventListener("click",()=>step(-1));$("gNext").addEventListener("click",()=>step(1));
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+renderPay();
+try{const saved=JSON.parse(localStorage.getItem("bil-booking")||"null");if(saved&&saved.id)showReceipt(saved);}catch(_){}
+}
+</script>
+</body>
+</html>
